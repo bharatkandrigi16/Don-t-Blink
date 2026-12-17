@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta charset="utf-8">
     <title>Don't Blink</title>
     <style>
@@ -21,7 +21,24 @@
       main {
         max-width: 460px;
         margin: auto;
-        padding: 12px
+        padding: 8px 12px max(12px, env(safe-area-inset-bottom))
+      }
+
+      h1 {
+        font-size: 24px;
+        margin: 5px
+      }
+
+      select {
+        padding: 8px
+      }
+
+      #status {
+        padding: 6px
+      }
+
+      button {
+        touch-action: manipulation
       }
 
       canvas {
@@ -46,13 +63,13 @@
       #tap {
         background: #a9e6bd;
         width: 55%;
-        height: 74px
+        height: 62px
       }
 
       #call {
         background: #ff9da8;
         width: 39%;
-        height: 74px
+        height: 62px
       }
 
       #status {
@@ -78,4 +95,3 @@
     <script type="module" src="main.js"></script>
   </body>
 </html>
-<!-- <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta charset="utf-8"><title>Don't Blink</title><style> *{box-sizing:border-box}body{margin:0;background:#191529;color:#fff;font: bold 16px system-ui;text-align:center;touch-action:manipulation}main{max-width:460px;margin:auto;padding:12px}canvas{width:100%;border-radius:22px;background:#33264e;touch-action:none}button,select{font:inherit;border:0;border-radius:14px;padding:14px;background:#f9d77c;color:#241b32;margin:4px;cursor:pointer}#tap{background:#a9e6bd;width:55%;height:74px}#call{background:#ff9da8;width:39%;height:74px}#status{min-height:48px}small{color:#c6b8dc} </style></head><body><main><h1>DON'T BLINK 👀</h1><select id="stage"><option>Smug Rookie</option><option>Triple Espresso</option><option>Tinfoil Mind Reader</option><option>Bloodshot Gremlin</option></select><canvas id="arena" width="360" height="340"></canvas><div id="status">Tap to start. Keep your eyes open!</div><button id="tap">KEEP OPEN</button><button id="call">HE BLINKED!</button><button id="deflect">SWAT!</button><button id="retry">Rematch</button><button id="share">Copy replay</button><p><small>Swat incoming props. A twitch is not a blink. Space / Enter / D also work.</small></p></main><script type="module" src="main.js"></script></body></html> -->
