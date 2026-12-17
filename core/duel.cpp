@@ -99,7 +99,8 @@ extern "C" {
     }
   }
 }
-#ifdef NATIVE_TEST#include <cstdio>
+#ifdef NATIVE_TEST
+#include <cstdio>
 
 int main() {
   for (int s = 0; s < 4; s++) {

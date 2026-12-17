@@ -1,0 +1,74 @@
+
+name: Don't Blink - Build and Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install LLVM and LLD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 lld-18
+
+          mkdir -p "$RUNNER_TEMP/toolchain"
+
+          ln -sf "$(command -v clang-18)" \
+            "$RUNNER_TEMP/toolchain/clang"
+
+          ln -sf "$(command -v clang++-18)" \
+            "$RUNNER_TEMP/toolchain/clang++"
+
+          ln -sf "$(command -v wasm-ld-18)" \
+            "$RUNNER_TEMP/toolchain/wasm-ld"
+
+          echo "$RUNNER_TEMP/toolchain" >> "$GITHUB_PATH"
+
+      - name: Install TypeScript
+        run: npm install -g typescript@5.6.3
+
+      - name: Verify toolchain
+        run: |
+          clang++ --version
+          clang++ --print-targets | grep wasm32
+          wasm-ld --version
+          node --version
+          tsc --version
+
+      - name: Build and run parity tests
+        run: bash build.sh
+
+      - name: Verify build artifacts
+        run: |
+          test -s public/duel.wasm
+          test -s public/main.js
+          test -s public/cast.js
+          sha256sum public/duel.wasm
+          ls -lh public/
+
+      - name: Upload playable game
+        uses: actions/upload-artifact@v4
+        with:
+          name: dont-blink-public
+          path: public/
+          if-no-files-found: error
+          retention-days: 14
